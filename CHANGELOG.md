@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (not released yet)
+## 0.1.0 (2026-12-27)
 
 - First version: Delta with insert, retain, delete, push, chop, compose, transform,
   transformPosition, diff (with cursor hints), invert, slice, concat, length,
