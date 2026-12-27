@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ["1.21", "1.22", "stable"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install quill-delta for the compatibility tests
+        working-directory: testdata/js
+        run: npm install --no-audit --no-fund
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        env:
+          QUILLDELTA_REQUIRE_JS: "1"
+          QUILLDELTA_SEEDS: "1-20"
+        run: go test -race ./...
+      - name: Run the example
+        run: go run ./examples/collab-server
